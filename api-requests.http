@@ -1,0 +1,47 @@
+﻿@host = http://localhost:5160
+
+### 1. Get all users
+GET {{host}}/api/users
+
+### 2. Filter users by department
+GET {{host}}/api/users?department=Engineering
+
+### 3. Get user by ID
+GET {{host}}/api/users/1
+
+### 4. Create user - Validation Failure (400 Bad Request)
+POST {{host}}/api/users
+Content-Type: application/json
+X-Api-Key: 11-47-2026
+
+{
+  "fullName": "Henry",
+  "email": "invalid-email",
+  "department": "Sales"
+}
+
+### 5. Create user - Success (201 Created)
+POST {{host}}/api/users
+Content-Type: application/json
+X-Api-Key: 11-47-2026
+
+{
+  "fullName": "Oksana Grit",
+  "email": "oksana.grit@moscov.com",
+  "department": "HR"
+}
+
+### 6. Update existing user (200 OK)
+PUT {{host}}/api/users/1
+Content-Type: application/json
+X-Api-Key: 11-47-2026
+
+{
+  "fullName": "Sofia Grit",
+  "email": "sofia@spt.com",
+  "department": "Architecture"
+}
+
+### 7. Delete user (204 No Content)
+DELETE {{host}}/api/users/2
+X-Api-Key: 11-47-2026
